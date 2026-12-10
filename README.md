@@ -1,52 +1,24 @@
 # FlowPilot - Local Workflow Automation
 
-FlowPilot is a local workflow orchestration system that allows users to define, execute, and monitor pipelines represented as Directed Acyclic Graphs (DAGs).
+FlowPilot is a local workflow orchestration system that allows users to define, execute, and monitor task pipelines represented as Directed Acyclic Graphs (DAGs).
 
-Each pipeline consists of tasks connected through dependencies. Independent tasks can execute concurrently, while dependent tasks are scheduled only after their prerequisites complete successfully.
+Tasks can execute concurrently when independent, while dependencies determine execution order. The system handles task failures, manages execution concurrency, and provides real-time status updates through Socket.IO.
 
-The application provides a visual interface for creating pipelines, triggering executions, and monitoring task-level progress, execution timings, and failures in real time.
+## 1. Getting Started
 
-## Features
-
-- **Pipeline management:** Create, view, update, and delete pipelines.
-- **DAG validation:** Detect duplicate task IDs, missing dependencies, duplicate dependencies, self-dependencies, and circular dependencies.
-- **Dependency-aware scheduling:** Execute tasks only after all their dependencies have completed successfully.
-- **Parallel execution:** Run independent tasks concurrently, with a global limit of four active tasks across the local process.
-- **Failure handling:** Mark dependent tasks as skipped when a prerequisite fails, while allowing independent branches to continue.
-- **Execution cancellation:** Cancel active pipeline executions.
-- **Live updates:** Receive task and execution state changes through Socket.IO without manually refreshing the UI.
-- **Execution inspection:** View task status, start and completion timestamps, duration, and failure details.
-- **Execution recovery:** Detect interrupted executions after a server restart and mark previously running tasks as failed, while allowing eligible independent work to continue.
-- **Duplicate execution protection:** Prevent multiple active executions of the same pipeline.
-
-## Architecture
-
-The application consists of three main layers:
-
-| Layer                       | Responsibility                                                                                 |
-| --------------------------- | ---------------------------------------------------------------------------------------------- |
-| React + TypeScript frontend | Pipeline creation, DAG visualization, execution controls, and status monitoring                |
-| Express API + Socket.IO     | HTTP endpoints, execution requests, and real-time event delivery                               |
-| Execution engine            | DAG scheduling, dependency resolution, concurrency control, cancellation, and failure handling |
-| JSON persistence            | Stores pipeline definitions and execution state locally                                        |
-
-### Execution lifecycle
-
-1. The user creates a pipeline with tasks and dependencies.
-2. The server validates the graph and rejects invalid DAG definitions.
-3. The user triggers an execution from the UI.
-4. The execution engine identifies tasks whose dependencies have succeeded.
-5. Eligible tasks are scheduled subject to the global concurrency limit.
-6. Task state changes are persisted and broadcast through Socket.IO.
-7. Failed tasks cause their dependent tasks to be skipped, while independent branches continue.
-8. The execution completes when all tasks reach a terminal state.
-
-## Requirements
+### Prerequisites
 
 - Node.js 18.18 or newer
 - npm
 
-## Getting Started
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/YashGolani/workflow-automation.git
+cd workflow-automation
+```
 
 Install dependencies:
 
@@ -54,59 +26,133 @@ Install dependencies:
 npm install
 ```
 
-Start the application:
+### Run the application
+
+Start the frontend and backend together:
 
 ```bash
 npm run dev
 ```
 
-Open the frontend at:
+Open the application:
 
-http://localhost:5173
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:4000
 
-The Express API and Socket.IO server run at:
-
-http://localhost:4000
-
-## Running Tests
-
-Run the automated test suite:
+### Run tests
 
 ```bash
 npm test
 ```
 
-The tests cover DAG validation, dependency scheduling, concurrency limits, failure handling, execution cancellation, recovery behavior, and API behavior.
+### Production build
 
-## API Reference
+```bash
+npm run build
+```
 
-| Method | Endpoint                        | Purpose                             |
-| ------ | ------------------------------- | ----------------------------------- |
-| GET    | `/api/pipelines`                | List pipelines and latest execution |
-| POST   | `/api/pipelines`                | Create a pipeline                   |
-| GET    | `/api/pipelines/:id`            | Get pipeline details                |
-| PUT    | `/api/pipelines/:id`            | Update a pipeline                   |
-| DELETE | `/api/pipelines/:id`            | Delete a pipeline when idle         |
-| POST   | `/api/pipelines/:id/execute`    | Start a pipeline execution          |
-| POST   | `/api/executions/:id/cancel`    | Cancel an active execution          |
-| GET    | `/api/executions/:id`           | Inspect an execution                |
-| GET    | `/api/pipelines/:id/executions` | List pipeline executions            |
+## 2. How It Works
 
-## Engineering Decisions and Trade-offs
+A pipeline is represented as a directed acyclic graph. Each node represents a task, and each directed edge represents a dependency.
 
-- **Global concurrency control:** A shared concurrency limit prevents active pipeline executions from overwhelming the local process.
-- **Dependency-aware execution:** Tasks are scheduled based on graph readiness rather than sequential execution.
-- **Socket.IO updates:** The frontend receives execution events instead of repeatedly polling the API.
-- **JSON persistence:** Keeps the application self-contained and easy to run locally without requiring an external database.
-- **Single-process design:** The persistence and scheduling model is intentionally scoped to one local server process.
+The execution engine:
 
-## Limitations and Future Improvements
+1. Validates the pipeline before execution.
+2. Identifies tasks whose dependencies have completed successfully.
+3. Schedules eligible tasks while respecting the global concurrency limit.
+4. Updates task states as execution progresses.
+5. Marks dependent tasks as skipped when a prerequisite fails.
+6. Allows independent branches to continue executing.
+7. Broadcasts execution updates to connected clients through Socket.IO.
 
-- Tasks currently simulate work using timers. The execution engine can be extended with real task handlers.
-- JSON file persistence is intended for a single local process. A production deployment would benefit from a transactional database.
-- Exactly-once side effects cannot be guaranteed for real task handlers. Production handlers should be idempotent and use durable queue and lease semantics.
-- Production deployments would also require stronger execution isolation, authentication, and operational monitoring.
+## 3. Engineering Trade-offs
 
-## Project Scope
+### DAG-based execution
 
-FlowPilot is designed as a local demonstration of dependency-aware workflow orchestration, concurrent task scheduling, failure handling, persistence, and real-time execution monitoring.
+**Decision:** Represent pipelines as directed acyclic graphs.
+
+**Reasoning:** A DAG naturally models task dependencies and allows independent tasks to run in parallel without requiring a fixed sequential execution order.
+
+**Trade-off:** Graph validation and dependency tracking introduce additional complexity compared with a simple sequential task runner.
+
+### Global concurrency limit
+
+**Decision:** Limit execution to four concurrent tasks across the local process.
+
+**Reasoning:** Prevents multiple pipelines from starting an unlimited number of tasks simultaneously and provides predictable resource usage.
+
+**Trade-off:** Tasks may wait even when their individual pipelines have available work. The limit is also scoped to one server process.
+
+### Socket.IO for real-time updates
+
+**Decision:** Use Socket.IO instead of periodically polling the API.
+
+**Reasoning:** Task state changes can be pushed to connected clients as they occur, reducing unnecessary API requests and improving UI responsiveness.
+
+**Trade-off:** Requires a persistent connection and additional connection lifecycle handling, including reconnection and state synchronization.
+
+### JSON file persistence
+
+**Decision:** Use local JSON file storage instead of introducing an external database.
+
+**Reasoning:** Keeps the project easy to install and run locally without additional infrastructure.
+
+**Trade-off:** JSON file persistence is suitable for a single-process demonstration but does not provide transactional guarantees or safe multi-instance coordination.
+
+### Failure handling
+
+**Decision:** Skip tasks whose dependencies have failed, while continuing independent branches.
+
+**Reasoning:** A failure in one branch should not unnecessarily prevent unrelated work from completing.
+
+**Trade-off:** The execution engine must track task states and dependency outcomes carefully to determine which tasks remain eligible to run.
+
+### Simulated task execution
+
+**Decision:** Use timer-based task execution for the current implementation.
+
+**Reasoning:** Allows the scheduling engine, concurrency behavior, dependency resolution, and failure scenarios to be demonstrated without requiring external services or infrastructure.
+
+**Trade-off:** The current implementation demonstrates orchestration behavior rather than executing real-world jobs. Real task handlers would require additional execution isolation, timeout handling, retries, and security controls.
+
+## 4. Failure and Recovery Behavior
+
+- Invalid DAG definitions are rejected before execution.
+- Tasks start only after all dependencies succeed.
+- Failed prerequisites cause dependent tasks to be skipped.
+- Independent branches continue where possible.
+- Active executions can be cancelled.
+- Interrupted running tasks are marked as failed after a server restart, and eligible independent work can continue.
+
+## 5. API Overview
+
+| Method | Endpoint                        | Description              |
+| ------ | ------------------------------- | ------------------------ |
+| GET    | `/api/pipelines`                | List pipelines           |
+| POST   | `/api/pipelines`                | Create a pipeline        |
+| GET    | `/api/pipelines/:id`            | Get pipeline details     |
+| PUT    | `/api/pipelines/:id`            | Update a pipeline        |
+| DELETE | `/api/pipelines/:id`            | Delete an idle pipeline  |
+| POST   | `/api/pipelines/:id/execute`    | Execute a pipeline       |
+| GET    | `/api/executions/:id`           | Get execution details    |
+| POST   | `/api/executions/:id/cancel`    | Cancel an execution      |
+| GET    | `/api/pipelines/:id/executions` | List pipeline executions |
+
+## 6. Current Limitations
+
+- Task execution is simulated using timers.
+- JSON persistence is intended for a single local process.
+- Exactly-once execution of external side effects is not guaranteed.
+- The concurrency limit applies to one running server instance.
+
+### Potential Production Improvements
+
+- Introduce a transactional database for durable state management.
+- Use a distributed queue and worker architecture for multi-instance execution.
+- Implement retries, task timeouts, and configurable execution policies.
+- Isolate real task handlers and restrict their permissions.
+- Add authentication, structured logging, and execution metrics.
+
+## 7. Project Scope
+
+FlowPilot focuses on demonstrating dependency-aware scheduling, parallel task execution, concurrency management, failure handling, persistence, and real-time execution monitoring in a locally runnable application.
