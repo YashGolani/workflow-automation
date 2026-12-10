@@ -1,0 +1,624 @@
+{
+  "pipelines": [
+    {
+      "id": "4d2081b9-b1f2-4e10-810e-370c680a8f95",
+      "name": "New workflow2",
+      "description": "",
+      "tasks": [
+        {
+          "id": "task-a",
+          "name": "Collect source data",
+          "dependsOn": [],
+          "durationMs": 1800,
+          "shouldFail": false
+        },
+        {
+          "id": "task-b",
+          "name": "Load customer records",
+          "dependsOn": [],
+          "durationMs": 2400,
+          "shouldFail": false
+        },
+        {
+          "id": "task-c",
+          "name": "Transform source data",
+          "dependsOn": [
+            "task-a"
+          ],
+          "durationMs": 1500,
+          "shouldFail": false
+        },
+        {
+          "id": "task-d",
+          "name": "Generate output",
+          "dependsOn": [
+            "task-b",
+            "task-c"
+          ],
+          "durationMs": 1600,
+          "shouldFail": false
+        }
+      ],
+      "createdAt": "2026-12-08T14:09:42.203Z",
+      "updatedAt": "2026-12-08T14:09:42.203Z"
+    },
+    {
+      "id": "demo-pipeline",
+      "name": "Daily data processing",
+      "description": "A sample workflow showing parallel and dependent tasks.",
+      "tasks": [
+        {
+          "id": "fetch-users",
+          "name": "Fetch users",
+          "dependsOn": [],
+          "durationMs": 1800
+        },
+        {
+          "id": "fetch-orders",
+          "name": "Fetch orders",
+          "dependsOn": [],
+          "durationMs": 2400
+        },
+        {
+          "id": "normalize-users",
+          "name": "Normalize users",
+          "dependsOn": [
+            "fetch-users"
+          ],
+          "durationMs": 1500
+        },
+        {
+          "id": "normalize-orders",
+          "name": "Normalize orders",
+          "dependsOn": [
+            "fetch-orders"
+          ],
+          "durationMs": 1700
+        },
+        {
+          "id": "build-report",
+          "name": "Build report",
+          "dependsOn": [
+            "normalize-users",
+            "normalize-orders"
+          ],
+          "durationMs": 2000
+        }
+      ],
+      "createdAt": "2026-12-08T14:08:57.138Z",
+      "updatedAt": "2026-12-08T14:08:57.140Z"
+    }
+  ],
+  "executions": [
+    {
+      "id": "ba91b9c7-a07a-4497-9d90-2bf0bb71822d",
+      "pipelineId": "4d2081b9-b1f2-4e10-810e-370c680a8f95",
+      "pipelineName": "New workflow2",
+      "status": "completed",
+      "createdAt": "2026-12-08T18:20:51.998Z",
+      "updatedAt": "2026-12-08T18:20:56.933Z",
+      "startedAt": "2026-12-08T18:20:52.002Z",
+      "completedAt": "2026-12-08T18:20:56.933Z",
+      "tasks": [
+        {
+          "id": "task-a",
+          "name": "Collect source data",
+          "dependsOn": [],
+          "durationMs": 1800,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T18:20:52.002Z",
+          "completedAt": "2026-12-08T18:20:53.812Z",
+          "duration": 1810,
+          "error": null
+        },
+        {
+          "id": "task-b",
+          "name": "Load customer records",
+          "dependsOn": [],
+          "durationMs": 2400,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T18:20:52.003Z",
+          "completedAt": "2026-12-08T18:20:54.412Z",
+          "duration": 2409,
+          "error": null
+        },
+        {
+          "id": "task-c",
+          "name": "Transform source data",
+          "dependsOn": [
+            "task-a"
+          ],
+          "durationMs": 1500,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T18:20:53.812Z",
+          "completedAt": "2026-12-08T18:20:55.319Z",
+          "duration": 1507,
+          "error": null
+        },
+        {
+          "id": "task-d",
+          "name": "Generate output",
+          "dependsOn": [
+            "task-b",
+            "task-c"
+          ],
+          "durationMs": 1600,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T18:20:55.319Z",
+          "completedAt": "2026-12-08T18:20:56.933Z",
+          "duration": 1614,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "c9208bc0-a210-47db-a5ac-49715d65eb18",
+      "pipelineId": "4d2081b9-b1f2-4e10-810e-370c680a8f95",
+      "pipelineName": "New workflow2",
+      "status": "completed",
+      "createdAt": "2026-12-08T18:20:45.166Z",
+      "updatedAt": "2026-12-08T18:20:50.192Z",
+      "startedAt": "2026-12-08T18:20:45.265Z",
+      "completedAt": "2026-12-08T18:20:50.192Z",
+      "tasks": [
+        {
+          "id": "task-a",
+          "name": "Collect source data",
+          "dependsOn": [],
+          "durationMs": 1800,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T18:20:45.265Z",
+          "completedAt": "2026-12-08T18:20:47.077Z",
+          "duration": 1812,
+          "error": null
+        },
+        {
+          "id": "task-b",
+          "name": "Load customer records",
+          "dependsOn": [],
+          "durationMs": 2400,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T18:20:45.265Z",
+          "completedAt": "2026-12-08T18:20:47.672Z",
+          "duration": 2407,
+          "error": null
+        },
+        {
+          "id": "task-c",
+          "name": "Transform source data",
+          "dependsOn": [
+            "task-a"
+          ],
+          "durationMs": 1500,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T18:20:47.077Z",
+          "completedAt": "2026-12-08T18:20:48.579Z",
+          "duration": 1502,
+          "error": null
+        },
+        {
+          "id": "task-d",
+          "name": "Generate output",
+          "dependsOn": [
+            "task-b",
+            "task-c"
+          ],
+          "durationMs": 1600,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T18:20:48.579Z",
+          "completedAt": "2026-12-08T18:20:50.191Z",
+          "duration": 1612,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "6324810d-1f76-4094-b9c4-1065b466bb42",
+      "pipelineId": "4d2081b9-b1f2-4e10-810e-370c680a8f95",
+      "pipelineName": "New workflow2",
+      "status": "completed",
+      "createdAt": "2026-12-08T18:13:41.090Z",
+      "updatedAt": "2026-12-08T18:13:46.023Z",
+      "startedAt": "2026-12-08T18:13:41.095Z",
+      "completedAt": "2026-12-08T18:13:46.023Z",
+      "tasks": [
+        {
+          "id": "task-a",
+          "name": "Collect source data",
+          "dependsOn": [],
+          "durationMs": 1800,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T18:13:41.095Z",
+          "completedAt": "2026-12-08T18:13:42.901Z",
+          "duration": 1806,
+          "error": null
+        },
+        {
+          "id": "task-b",
+          "name": "Load customer records",
+          "dependsOn": [],
+          "durationMs": 2400,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T18:13:41.095Z",
+          "completedAt": "2026-12-08T18:13:43.502Z",
+          "duration": 2407,
+          "error": null
+        },
+        {
+          "id": "task-c",
+          "name": "Transform source data",
+          "dependsOn": [
+            "task-a"
+          ],
+          "durationMs": 1500,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T18:13:42.901Z",
+          "completedAt": "2026-12-08T18:13:44.410Z",
+          "duration": 1509,
+          "error": null
+        },
+        {
+          "id": "task-d",
+          "name": "Generate output",
+          "dependsOn": [
+            "task-b",
+            "task-c"
+          ],
+          "durationMs": 1600,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T18:13:44.410Z",
+          "completedAt": "2026-12-08T18:13:46.023Z",
+          "duration": 1613,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "663e0f58-82ba-4747-9528-4139980c5b20",
+      "pipelineId": "4d2081b9-b1f2-4e10-810e-370c680a8f95",
+      "pipelineName": "New workflow2",
+      "status": "completed",
+      "createdAt": "2026-12-08T18:13:27.892Z",
+      "updatedAt": "2026-12-08T18:13:32.824Z",
+      "startedAt": "2026-12-08T18:13:27.909Z",
+      "completedAt": "2026-12-08T18:13:32.824Z",
+      "tasks": [
+        {
+          "id": "task-a",
+          "name": "Collect source data",
+          "dependsOn": [],
+          "durationMs": 1800,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T18:13:27.909Z",
+          "completedAt": "2026-12-08T18:13:29.720Z",
+          "duration": 1811,
+          "error": null
+        },
+        {
+          "id": "task-b",
+          "name": "Load customer records",
+          "dependsOn": [],
+          "durationMs": 2400,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T18:13:27.909Z",
+          "completedAt": "2026-12-08T18:13:30.322Z",
+          "duration": 2413,
+          "error": null
+        },
+        {
+          "id": "task-c",
+          "name": "Transform source data",
+          "dependsOn": [
+            "task-a"
+          ],
+          "durationMs": 1500,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T18:13:29.720Z",
+          "completedAt": "2026-12-08T18:13:31.223Z",
+          "duration": 1503,
+          "error": null
+        },
+        {
+          "id": "task-d",
+          "name": "Generate output",
+          "dependsOn": [
+            "task-b",
+            "task-c"
+          ],
+          "durationMs": 1600,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T18:13:31.223Z",
+          "completedAt": "2026-12-08T18:13:32.824Z",
+          "duration": 1601,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "b3d15f7a-d869-43ed-a50d-b51cbc162294",
+      "pipelineId": "4d2081b9-b1f2-4e10-810e-370c680a8f95",
+      "pipelineName": "New workflow2",
+      "status": "completed",
+      "createdAt": "2026-12-08T16:06:02.732Z",
+      "startedAt": "2026-12-08T16:06:02.749Z",
+      "completedAt": "2026-12-08T16:06:07.685Z",
+      "tasks": [
+        {
+          "id": "task-a",
+          "name": "Collect source data",
+          "dependsOn": [],
+          "durationMs": 1800,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T16:06:02.749Z",
+          "completedAt": "2026-12-08T16:06:04.564Z",
+          "duration": 1815,
+          "error": null
+        },
+        {
+          "id": "task-b",
+          "name": "Load customer records",
+          "dependsOn": [],
+          "durationMs": 2400,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T16:06:02.755Z",
+          "completedAt": "2026-12-08T16:06:05.171Z",
+          "duration": 2416,
+          "error": null
+        },
+        {
+          "id": "task-c",
+          "name": "Transform source data",
+          "dependsOn": [
+            "task-a"
+          ],
+          "durationMs": 1500,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T16:06:04.566Z",
+          "completedAt": "2026-12-08T16:06:06.071Z",
+          "duration": 1505,
+          "error": null
+        },
+        {
+          "id": "task-d",
+          "name": "Generate output",
+          "dependsOn": [
+            "task-b",
+            "task-c"
+          ],
+          "durationMs": 1600,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T16:06:06.074Z",
+          "completedAt": "2026-12-08T16:06:07.680Z",
+          "duration": 1606,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "6a0fcb95-1b61-4893-95a1-f47f756e4e1b",
+      "pipelineId": "4d2081b9-b1f2-4e10-810e-370c680a8f95",
+      "pipelineName": "New workflow2",
+      "status": "completed",
+      "createdAt": "2026-12-08T16:01:04.700Z",
+      "startedAt": "2026-12-08T16:01:04.716Z",
+      "completedAt": "2026-12-08T16:01:09.682Z",
+      "tasks": [
+        {
+          "id": "task-a",
+          "name": "Collect source data",
+          "dependsOn": [],
+          "durationMs": 1800,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T16:01:04.716Z",
+          "completedAt": "2026-12-08T16:01:06.536Z",
+          "duration": 1820,
+          "error": null
+        },
+        {
+          "id": "task-b",
+          "name": "Load customer records",
+          "dependsOn": [],
+          "durationMs": 2400,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T16:01:04.723Z",
+          "completedAt": "2026-12-08T16:01:07.138Z",
+          "duration": 2415,
+          "error": null
+        },
+        {
+          "id": "task-c",
+          "name": "Transform source data",
+          "dependsOn": [
+            "task-a"
+          ],
+          "durationMs": 1500,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T16:01:06.540Z",
+          "completedAt": "2026-12-08T16:01:08.056Z",
+          "duration": 1516,
+          "error": null
+        },
+        {
+          "id": "task-d",
+          "name": "Generate output",
+          "dependsOn": [
+            "task-b",
+            "task-c"
+          ],
+          "durationMs": 1600,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T16:01:08.059Z",
+          "completedAt": "2026-12-08T16:01:09.673Z",
+          "duration": 1614,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "35a833c9-3b1b-4170-ae0f-7388e2f8fdb4",
+      "pipelineId": "4d2081b9-b1f2-4e10-810e-370c680a8f95",
+      "pipelineName": "New workflow2",
+      "status": "completed",
+      "createdAt": "2026-12-08T14:09:45.978Z",
+      "startedAt": "2026-12-08T14:09:45.982Z",
+      "completedAt": "2026-12-08T14:09:50.920Z",
+      "tasks": [
+        {
+          "id": "task-a",
+          "name": "Collect source data",
+          "dependsOn": [],
+          "durationMs": 1800,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T14:09:45.982Z",
+          "completedAt": "2026-12-08T14:09:47.794Z",
+          "duration": 1812,
+          "error": null
+        },
+        {
+          "id": "task-b",
+          "name": "Load customer records",
+          "dependsOn": [],
+          "durationMs": 2400,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T14:09:45.989Z",
+          "completedAt": "2026-12-08T14:09:48.395Z",
+          "duration": 2406,
+          "error": null
+        },
+        {
+          "id": "task-c",
+          "name": "Transform source data",
+          "dependsOn": [
+            "task-a"
+          ],
+          "durationMs": 1500,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T14:09:47.797Z",
+          "completedAt": "2026-12-08T14:09:49.309Z",
+          "duration": 1512,
+          "error": null
+        },
+        {
+          "id": "task-d",
+          "name": "Generate output",
+          "dependsOn": [
+            "task-b",
+            "task-c"
+          ],
+          "durationMs": 1600,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T14:09:49.311Z",
+          "completedAt": "2026-12-08T14:09:50.916Z",
+          "duration": 1605,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "f8696532-a0ab-49b6-bf64-88eb519ab3ba",
+      "pipelineId": "demo-pipeline",
+      "pipelineName": "Daily data processing",
+      "status": "completed",
+      "createdAt": "2026-12-08T14:09:33.785Z",
+      "startedAt": "2026-12-08T14:09:33.791Z",
+      "completedAt": "2026-12-08T14:09:39.940Z",
+      "tasks": [
+        {
+          "id": "fetch-users",
+          "name": "Fetch users",
+          "dependsOn": [],
+          "durationMs": 1800,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T14:09:33.791Z",
+          "completedAt": "2026-12-08T14:09:35.599Z",
+          "duration": 1808,
+          "error": null
+        },
+        {
+          "id": "fetch-orders",
+          "name": "Fetch orders",
+          "dependsOn": [],
+          "durationMs": 2400,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T14:09:33.797Z",
+          "completedAt": "2026-12-08T14:09:36.212Z",
+          "duration": 2415,
+          "error": null
+        },
+        {
+          "id": "normalize-users",
+          "name": "Normalize users",
+          "dependsOn": [
+            "fetch-users"
+          ],
+          "durationMs": 1500,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T14:09:35.603Z",
+          "completedAt": "2026-12-08T14:09:37.110Z",
+          "duration": 1507,
+          "error": null
+        },
+        {
+          "id": "normalize-orders",
+          "name": "Normalize orders",
+          "dependsOn": [
+            "fetch-orders"
+          ],
+          "durationMs": 1700,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T14:09:36.215Z",
+          "completedAt": "2026-12-08T14:09:37.920Z",
+          "duration": 1705,
+          "error": null
+        },
+        {
+          "id": "build-report",
+          "name": "Build report",
+          "dependsOn": [
+            "normalize-users",
+            "normalize-orders"
+          ],
+          "durationMs": 2000,
+          "shouldFail": false,
+          "status": "succeeded",
+          "startedAt": "2026-12-08T14:09:37.926Z",
+          "completedAt": "2026-12-08T14:09:39.934Z",
+          "duration": 2008,
+          "error": null
+        }
+      ]
+    }
+  ]
+}
