@@ -160,7 +160,7 @@ export default function App() {
   }, [selectedId]);
 
   useEffect(() => {
-    const socket = io({
+    const socket = io(import.meta.env.VITE_API_URL || window.location.origin, {
       transports: ["websocket", "polling"],
     });
 
@@ -407,11 +407,7 @@ export default function App() {
 
       return previous.map((task, i) => {
         if (i === index) return { ...task, id: nextId };
-        if (
-          oldIdWasUnique &&
-          trimmedNewId &&
-          task.dependsOn.includes(oldId)
-        ) {
+        if (oldIdWasUnique && trimmedNewId && task.dependsOn.includes(oldId)) {
           return {
             ...task,
             dependsOn: task.dependsOn.map((dep) =>
@@ -543,7 +539,9 @@ export default function App() {
           <span
             className={`live-dot ${socketConnected ? "" : "offline"}`}
           ></span>{" "}
-          {socketConnected ? "Local engine online" : "Reconnecting to engine..."}
+          {socketConnected
+            ? "Local engine online"
+            : "Reconnecting to engine..."}
         </div>
       </aside>
 

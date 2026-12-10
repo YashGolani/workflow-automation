@@ -3,8 +3,8 @@ import { shutdownEngine } from "./engine.js";
 
 const { server, io } = createAppServer();
 const PORT = process.env.PORT || 4000;
-server.listen(PORT, () => {
-  console.log(`API + realtime server listening on http://localhost:${PORT}`);
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`API + realtime server listening on port ${PORT}`);
 });
 
 function gracefulShutdown(signal) {

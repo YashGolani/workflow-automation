@@ -1,25 +1,26 @@
 import type { Execution, Pipeline } from "./types";
 
 let pipelinesRequest: Promise<Pipeline[]> | null = null;
+const API_BASE_URL = import.meta.env.VITE_API_URL || "";
 
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(url, {
+  const response = await fetch(`${API_BASE_URL}${url}`, {
     ...options,
     headers: {
       ...(options?.body ? { "Content-Type": "application/json" } : {}),
-      ...options?.headers
-    }
+      ...options?.headers,
+    },
   });
-
   const contentType = response.headers.get("content-type") || "";
   const payload = contentType.includes("application/json")
     ? await response.json()
     : await response.text();
 
   if (!response.ok) {
-    const message = typeof payload === "object" && payload !== null
-      ? payload.errors?.join("\n") || payload.error || "Request failed"
-      : payload || "Request failed";
+    const message =
+      typeof payload === "object" && payload !== null
+        ? payload.errors?.join("\n") || payload.error || "Request failed"
+        : payload || "Request failed";
     throw new Error(message);
   }
 
@@ -44,12 +45,12 @@ export const api = {
   createPipeline: (body: Partial<Pipeline>) =>
     request<Pipeline>("/api/pipelines", {
       method: "POST",
-      body: JSON.stringify(body)
+      body: JSON.stringify(body),
     }),
   updatePipeline: (id: string, body: Partial<Pipeline>) =>
     request<Pipeline>(`/api/pipelines/${id}`, {
       method: "PUT",
-      body: JSON.stringify(body)
+      body: JSON.stringify(body),
     }),
   deletePipeline: (id: string) =>
     request<void>(`/api/pipelines/${id}`, { method: "DELETE" }),
@@ -59,5 +60,5 @@ export const api = {
     request<Execution>(`/api/executions/${id}/cancel`, { method: "POST" }),
   pipelineExecutions: (id: string) =>
     request<Execution[]>(`/api/pipelines/${id}/executions`),
-  execution: (id: string) => request<Execution>(`/api/executions/${id}`)
+  execution: (id: string) => request<Execution>(`/api/executions/${id}`),
 };
